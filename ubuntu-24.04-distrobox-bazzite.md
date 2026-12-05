@@ -111,6 +111,7 @@ Use code with caution.
 Enter your Distrobox (distrobox enter rocm-box), download the ROCm 7.2.4 installer package for Ubuntu 24.04, and update apt:
 ```bash
 sudo apt update && sudo apt install -y wget cmake  libssl-dev
+sudo apt install build-essential git
 wget https://repo.radeon.com/amdgpu-install/7.2.4/ubuntu/noble/amdgpu-install_7.2.4.70204-1_all.deb
 sudo apt install -y ./amdgpu-install_7.2.4.70204-1_all.deb
 sudo apt update
@@ -125,6 +126,22 @@ sudo apt install -y python3-setuptools python3-wheel rocm
 ```
 Use code with caution.
 (If you only need specific components like HIP or OpenCL without the full suite, you can run sudo amdgpu-install --usecase=rocm --no-dkms instead.)
+
+3.1 Install Vulkan
+
+```bash
+sudo apt update && sudo apt install -y \
+  build-essential cmake ninja-build git pkg-config \
+  libvulkan-dev vulkan-tools mesa-vulkan-drivers \
+  glslc glslang-tools libshaderc-dev spirv-headers spirv-tools \
+  libcurl4-openssl-dev libssl-dev
+
+# update glslc
+wget -qO- https://sdk.lunarg.com/sdk/download/latest/linux/vulkan-sdk.tar.xz | tar -xJ -C /tmp
+sudo install -m 755 /tmp/*/x86_64/bin/glslc /usr/local/bin/glslc
+rm -rf /tmp/*vulkan* /tmp/1.*
+
+```
 
 4. Configure Group Permissions and Environment
 
